@@ -1,0 +1,22 @@
+import {readFileSync} from 'node:fs'
+import assert from 'node:assert/strict'
+import {parseReport,reportScore,inferPatch,retrieve} from '../dist/core.mjs'
+const read=k=>JSON.parse(readFileSync(new URL('../dist/'+k+'.json',import.meta.url),'utf8'))
+const m=read('report'),image=read('patch')
+const row=parseReport('Age: 54\nMass shape: Oval\nMargin: Circumscribed\nMass density: Iso')
+assert.deepEqual(row,{age:'54',shape:'2',margin:'1',density:'2'})
+assert.equal(parseReport('Breast density: High').density,'')
+assert.equal(parseReport('Shape: not irregular').shape,'')
+assert.throws(()=>reportScore(m,{}))
+assert.throws(()=>reportScore(m,{...row,age:10}))
+assert.throws(()=>reportScore(m,{...row,density:5}))
+assert(reportScore(m,row).p<reportScore(m,{...row,margin:5}).p)
+assert.equal(retrieve('What is BI-RADS?')[0].title,'NCI · Mammograms')
+assert.equal(retrieve('breast me ganth hai')[0].title,'NCI · Breast changes')
+assert.equal(retrieve('unrelated recipe').length,0)
+const c=inferPatch(image,Array.from({length:4096},(_,i)=>(i%251)/255))
+assert(Math.abs(c.p-image.expected)<.00001)
+assert.equal(c.heat.length,64)
+assert.throws(()=>inferPatch(image,Array(4096).fill(0)))
+assert.equal(image.metrics.tp+image.metrics.tn+image.metrics.fp+image.metrics.fn,102)
+console.log('Report, parser, retrieval, CNN parity and failure checks passed.')

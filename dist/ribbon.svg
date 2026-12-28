@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 330 340">
+<defs>
+<linearGradient id="a" x1=".08" y1=".48" x2=".94" y2=".55"><stop stop-color="#ac164b"/><stop offset=".23" stop-color="#f64683"/><stop offset=".6" stop-color="#f680a7"/><stop offset="1" stop-color="#be134a"/></linearGradient>
+<linearGradient id="b" x1=".44" y1=".21" x2=".76" y2=".03"><stop stop-color="#e32263"/><stop offset=".22" stop-color="#f6447f"/><stop offset=".58" stop-color="#ff9fbc"/><stop offset=".92" stop-color="#f94c85"/><stop offset="1" stop-color="#ff85a8"/></linearGradient>
+<linearGradient id="c" x1=".67" y1=".09" x2=".35" y2=".31"><stop stop-color="#e91f64"/><stop offset=".21" stop-color="#ff6395"/><stop offset=".49" stop-color="#ff98b9"/><stop offset=".71" stop-color="#fa5d91"/><stop offset="1" stop-color="#d21658"/></linearGradient>
+<linearGradient id="d" x1=".76" y1=".16" x2=".16" y2=".93"><stop stop-color="#ae003b" stop-opacity=".52"/><stop offset=".3" stop-color="#ffa9cd" stop-opacity=".02"/><stop offset=".52" stop-color="#a80040" stop-opacity=".8"/><stop offset=".79" stop-color="#ec296f" stop-opacity=".1"/><stop offset="1" stop-color="#ee115e" stop-opacity=".49"/></linearGradient>
+<linearGradient id="e" x1=".24" y1="0" x2=".75" y2="1"><stop stop-color="#900234" stop-opacity=".55"/><stop offset=".36" stop-color="#ff9ac6" stop-opacity=".05"/><stop offset=".7" stop-color="#d4236b" stop-opacity=".1"/><stop offset="1" stop-color="#b30041" stop-opacity=".6"/></linearGradient>
+<path id="back" d="M215 27 Q264 83 240 132 C217 187 122 276 66 323 L34 257 C121 197 251 72 215 27Z"/>
+<path id="front" d="M113 30 Q68 81 92 135 C112 178 210 286 262 320 L300 257 C205 191 84 68 113 30Z"/>
+</defs>
+<g transform="rotate(9 165 168)">
+<path fill="url(#a)" d="M91 67 Q101 34 117 25 C139 6 195 4 215 27 Q234 46 243 79 C208 42 129 42 91 78Z"/>
+<use href="#back" fill="url(#b)"/><use href="#back" fill="url(#d)" stroke="#ffc8dc" stroke-width=".9"/>
+<use href="#front" fill="url(#c)"/><use href="#front" fill="url(#e)" stroke="#ffcadd" stroke-width="1"/>
+</g></svg>
