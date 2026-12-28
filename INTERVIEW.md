@@ -21,3 +21,8 @@ The default assistant is local lexical retrieval over a small hand-written, sour
 ## What would you do with more data?
 
 Obtain pathology-linked paired images with clear usage rights. Match patient, exam, breast side and lesion before pairing CC with MLO. Split by patient before preprocessing. Compare a single-view baseline against a dual-view model. Evaluate on unseen hospitals, inspect calibration and subgroup errors, then involve clinicians in prospective testing. BI-RADS labels alone do not establish biopsy outcomes. Never combine symptom urgency and a lesion score with arbitrary weights.
+
+## Two-view status
+
+I implemented a dual-view EfficientNet-B3 experiment and checked the CC/MLO join on CBIS-DDSM metadata. It produced 616 eligible breast pairs. I smoke-tested the tensor flow, but did not train the paired model because I lacked the matching full-resolution files. The deployed CNN is a separate single-crop model. My four-view viewer does not imply a four-view diagnosis.
+

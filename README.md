@@ -51,3 +51,17 @@ See [pinned data sources](ml/prepare_mias.py) and [fold membership with input ha
 The browser reimplements the four convolution blocks and pooling in JS. The positive-class activation map is the weighted sum of final channels before global pooling, rectified and normalized. It is not a segmentation. Browser resizing can differ from Pillow. The parity test checks the same preprocessed tensor.
 
 The previous Flask code and artifacts remain in repository history and the original folders for comparison. They are excluded from deployment. Do not run the previous clinical scoring or random labeling pipeline. No weights from that model are used here.
+
+## Separate paired-view experiment
+
+[ml/paired.py](ml/paired.py) implements a shared EfficientNet-B3 encoder and concatenates CC and MLO features for the same breast. It is **not deployed as a classifier**. The full paired scans were unavailable. We checked the matching logic on 1,318 training and 378 test mass annotation rows from the [CBIS-DDSM CSV mirror](https://github.com/winst13/cs231n-mammogram/tree/master/labels_raw_csv), then verified a forward pass with dummy inputs and discarded random weights. This is a structural test, not evidence of model quality. We did not train on VinDr-Mammo.
+
+The program requires both views, one mass ID, consistent pathology and no overlap in patient IDs between partitions. Its input is the public [CBIS-DDSM](https://www.cancerimagingarchive.net/collection/cbis-ddsm/) mass train and test CSV files. Our audit of the mirror produced 387 training pairs, 88 validation pairs and 141 test pairs. The training CSV Git blob was d8be3e4752616ecd45a08ae42302324462fedd9e and test was 5f24e16197da591182e1fa8b928e0b97bbf1dfaa.
+
+```sh
+python ml/paired.py Mass-Training.csv Mass-Test.csv --smoke
+python ml/paired.py Mass-Training.csv Mass-Test.csv --images /path/to/images --out research-output --onnx
+```
+
+For fitting, use de-identified full mammograms exported to 8-bit grayscale PNG with corrected photometric polarity and no burned-in identifiers. Use the case directory names plus .png, for example Mass-Training_P_00001_LEFT_CC.png and Mass-Training_P_00001_LEFT_MLO.png. The model pads each view to 300 square, applies ImageNet normalization, freezes the shared backbone, and selects the head by validation AUC before scoring the untouched test partition. Initial weights require a torchvision download. Compare against single-view controls and higher resolution before drawing any conclusions. Keep raw data and output checkpoints out of the web folder.
+

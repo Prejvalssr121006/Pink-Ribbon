@@ -13,3 +13,17 @@ header{background:white;border-bottom:1px solid var(--edge)}.bar,main,footer{wid
 @media(max-width:750px){.bar,main,footer{width:91%}main{padding-top:1rem}.grid,.columns{grid-template-columns:1fr}.hero{padding:1.55rem 1.25rem;border-radius:20px}.hero h1{font-size:2.15rem;max-width:65%}.hero p{max-width:100%;font-size:1rem}.hero .tag{font-size:.69rem}.art{height:130px;width:37%;right:-1%;top:6%}.orbit{display:none}.hero .btns{gap:.4rem}.hero .btns>*{font-size:.875rem;padding:.78rem .68rem}.strip,.title,.section{flex-wrap:wrap;gap:.65rem}.strip .btn{margin-left:0}.card .split{margin-bottom:.75rem}.section{margin-top:1.4rem}.card p{margin-bottom:.7rem}.brand{font-size:1.2rem}.notes{padding:.6rem .7rem}.btns{gap:.5rem}.formgrid{gap:.8rem}.formgrid select{padding-left:.45rem}.title h1{font-size:1.9rem}.metric div{padding:.55rem .25rem}.metric small{font-size:.75rem}.query button{padding:.65rem}.star{display:none}.panel{padding:1rem}.views{gap:.5rem}nav a{font-size:.88rem}.split{flex-wrap:wrap}}
 @media(max-width:415px){.formgrid{grid-template-columns:1fr}.hero .btns>*{font-size:.84rem;padding:.75rem .56rem}.hero .btns svg{display:none}.hero h1{font-size:1.94rem}.hero .tag{font-size:.62rem}.hero{padding:1.25rem 1rem}.art{height:112px}.notes{font-size:.82rem}}
 @media print{body>*:not(dialog){display:none!important}dialog[open]{display:block;position:static;overflow:visible;max-height:none;width:100%;padding:0}dialog .btns{display:none}dialog::backdrop{background:white}}
+
+nav svg{display:none}
+@media(max-width:750px){
+nav{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;margin:0 -.45rem;width:calc(100% + .9rem);gap:1px}
+nav svg{display:block;width:20px;height:20px}
+nav a{display:flex;gap:5px;flex-direction:column;min-width:0;padding:.45rem 0;font-size:.77rem}
+nav a:nth-child(3) span{font-size:0}
+nav a:nth-child(3) span:after{content:"Images";font-size:.77rem}
+}
+@media(max-width:355px){nav a,nav a:nth-child(3) span:after{font-size:.68rem}}
+.cropbox{display:block;width:100%;max-height:48vh;object-fit:contain;margin:1rem auto;background:#15141a;border-radius:12px}
+.range{display:grid;grid-template-columns:90px 1fr;align-items:center;font-size:.9rem;font-weight:600}
+.range input{accent-color:var(--red);padding:.45rem 0}
+

@@ -44,3 +44,32 @@ export async function loadModel(update){
    if(e.status==='done')update('Preparing local model…')
  }})
 }
+
+export function backgroundModel(progress){
+ const w=new Worker(new URL('./llm-worker.mjs',import.meta.url),{type:'module'})
+ let pending
+ function send(data,deadline){
+   if(pending)return Promise.reject(Error('Local model is busy'))
+   return new Promise((resolve,reject)=>{
+     const timer=setTimeout(()=>{w.terminate();pending=null;reject(Error('Local model timeout'))},deadline)
+     pending={resolve,reject,timer}
+     w.postMessage(data)
+   })
+ }
+ function finish(error,value){
+   if(!pending)return
+   clearTimeout(pending.timer)
+   if(error)pending.reject(Error(error))
+   else pending.resolve(value)
+   pending=null
+ }
+ w.onerror=e=>finish(e.message||'Worker failed')
+ w.onmessage=({data})=>{
+   if(data.progress){progress(data.progress);return}
+   finish(data.error,data.output)
+ }
+ const ask=(messages,options)=>send({messages,options},90000)
+ ask.dispose=()=>{w.terminate();finish('Stopped')}
+ return send({init:true},900000).then(()=>ask).catch(e=>{ask.dispose();throw e})
+}
+
